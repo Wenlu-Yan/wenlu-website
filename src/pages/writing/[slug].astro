@@ -1,0 +1,107 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("writing");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <div class="container">
+    <article class="post-page">
+
+      <header class="post-header">
+        <a href="/writing" class="back-link">← Writing</a>
+        <div class="post-meta">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate)}
+          </time>
+          {post.data.tags && post.data.tags.map((tag) => (
+            <span class="post-tag">{tag}</span>
+          ))}
+        </div>
+        <h1>{post.data.title}</h1>
+        <p class="post-description">{post.data.description}</p>
+      </header>
+
+      <hr class="post-divider" />
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <hr class="post-divider" />
+
+      <footer class="post-footer">
+        <a href="/writing" class="back-link">← All posts</a>
+      </footer>
+
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .post-page {
+    padding: 3rem 0 5rem;
+    max-width: var(--max-w);
+  }
+  .back-link {
+    display: inline-block;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 2rem;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: var(--text); }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .post-meta time {
+    font-size: 0.8125rem;
+    color: var(--text-subtle);
+  }
+  .post-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--bg-alt);
+    padding: 0.15em 0.6em;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  .post-header h1 {
+    margin: 0 0 1rem;
+    line-height: 1.2;
+  }
+  .post-description {
+    font-size: 1.0625rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .post-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+  .post-footer { padding-top: 0.5rem; }
+</style>

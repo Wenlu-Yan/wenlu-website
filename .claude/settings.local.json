@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(export PATH=\"/usr/local/bin:/opt/homebrew/bin:$PATH\")",
+      "Read(//Users/wenluyan/.nvm/versions/**)",
+      "Read(//Users/wenluyan/.local/bin/**)",
+      "Read(//usr/bin/**)",
+      "Read(//Users/wenluyan/**)",
+      "Read(//opt/**)",
+      "Read(//usr/local/**)",
+      "Bash(curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh)",
+      "Bash(bash)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(chmod +x \"/Users/wenluyan/Documents/Claude Projects/wenlu-website/.claude/dev.sh\")",
+      "Bash(export PATH=\"/Users/wenluyan/.nvm/versions/node/v24.15.0/bin:$PATH\")",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4321/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4322/)",
+      "Bash(curl -s http://localhost:4322/)",
+      "Bash(npx --yes serve dist --port 4323)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4323/)",
+      "Bash(python3 -c ' *)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(curl -sL https://github.com/cli/cli/releases/download/v2.74.1/gh_2.74.1_macOS_arm64.zip -o /tmp/gh.zip)",
+      "Read(//private/tmp/**)",
+      "Bash(unzip -q gh.zip)",
+      "Read(//tmp/gh_2.74.1_macOS_arm64/**)",
+      "Bash(cp /tmp/gh_2.74.1_macOS_arm64/bin/gh ~/.local/bin/gh)",
+      "Bash(chmod +x ~/.local/bin/gh)",
+      "Bash(export PATH=\"$HOME/.local/bin:$PATH\")",
+      "Bash(gh --version)",
+      "Bash(curl -sL https://github.com/cli/cli/releases/download/v2.74.1/gh_2.74.1_macOS_amd64.zip -o /tmp/gh_amd64.zip)",
+      "Bash(unzip -q gh_amd64.zip)",
+      "Bash(cp /tmp/gh_2.74.1_macOS_amd64/bin/gh ~/.local/bin/gh)"
+    ]
+  }
+}

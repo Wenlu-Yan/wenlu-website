@@ -1,0 +1,188 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const allPosts = await getCollection("writing");
+const recentPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+---
+
+<Layout
+  title="Home"
+  description="Wenlu Yan — Senior Data & AI Product Executive. Turning data and AI into products people actually use."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <p class="hero-label">Data & AI Product Executive</p>
+        <h1 class="hero-headline">
+          Turning Data and AI<br />into Products That Work
+        </h1>
+        <p class="hero-bio">
+          I lead at the intersection of data, AI, and product strategy.
+          With over a decade building data-driven products at scale, I help
+          organizations translate AI ambitions into measurable business
+          outcomes—and build the teams that sustain them.
+        </p>
+        <div class="hero-actions">
+          <a href="/about" class="btn-primary">About me</a>
+          <a href="/work" class="btn-secondary">View work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider container" />
+
+  <!-- Recent Writing -->
+  <section class="recent-writing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Recent Writing</h2>
+        <a href="/writing" class="view-all">All posts →</a>
+      </div>
+
+      <ul class="post-list">
+        {recentPosts.map((post) => (
+          <li class="post-item">
+            <a href={`/writing/${post.id}`} class="post-link">
+              <article>
+                <div class="post-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  {post.data.tags && post.data.tags.length > 0 && (
+                    <span class="post-tag">{post.data.tags[0]}</span>
+                  )}
+                </div>
+                <h3 class="post-title">{post.data.title}</h3>
+                <p class="post-desc">{post.data.description}</p>
+              </article>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .hero {
+    padding: 5rem 0 4rem;
+  }
+  .hero-inner {
+    max-width: 560px;
+  }
+  .hero-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+  .hero-headline {
+    margin-bottom: 1.5rem;
+  }
+  .hero-bio {
+    font-size: 1.0625rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--text);
+    color: var(--bg);
+    padding: 0.625rem 1.375rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    display: inline-block;
+    color: var(--text-muted);
+    padding: 0.625rem 0;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .btn-secondary:hover { color: var(--text); border-color: var(--text); }
+
+  /* Recent Writing */
+  .recent-writing { padding: 0 0 4rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .view-all {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .view-all:hover { color: var(--text); }
+
+  .post-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .post-item + .post-item {
+    border-top: 1px solid var(--border);
+  }
+  .post-link {
+    display: block;
+    padding: 1.75rem 0;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .post-link:hover { opacity: 0.7; }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .post-meta time {
+    font-size: 0.8125rem;
+    color: var(--text-subtle);
+  }
+  .post-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--bg-alt);
+    padding: 0.15em 0.6em;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  .post-title {
+    font-size: 1.125rem;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .post-desc {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+</style>
